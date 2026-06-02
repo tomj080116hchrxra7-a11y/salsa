@@ -3,18 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Salsa El Terror - El Miedo es que se acaben</title>
+    <title>Salsa El Terror - Tienda Oficial</title>
     <style>
-        /* --- ESTILOS DE DISEÑO (CSS) --- */
-        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Roboto:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Roboto:wght@300;400;700&display=swap');
 
         :root {
             --color-sangre: #8a0303;
             --color-sangre-brillo: #ff0000;
-            --color-oscuro: #0a0a0a;
+            --color-oscuro: #050505;
             --color-totopo: #f4d03f;
             --color-texto: #e0e0e0;
+            --color-tarjeta: #1a1a1a;
         }
+
+        html { scroll-behavior: smooth; }
 
         body {
             background-color: var(--color-oscuro);
@@ -23,252 +25,478 @@
             margin: 0;
             padding: 0;
             background-image: radial-gradient(circle at center, #1a0505 0%, #000000 100%);
+            overflow-x: hidden;
         }
 
+        /* Header con Logo */
         header {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--color-sangre);
+            box-shadow: 0 5px 20px rgba(138, 3, 3, 0.4);
             text-align: center;
-            padding: 40px 20px;
-            border-bottom: 3px solid var(--color-sangre);
-            box-shadow: 0 0 20px var(--color-sangre);
         }
 
-        h1 {
+        .header-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo-img {
+            max-height: 80px; /* Ajusta este valor para cambiar el tamaño del logo */
+            width: auto;
+            margin-bottom: 5px;
+            filter: drop-shadow(0 0 5px var(--color-sangre));
+            transition: transform 0.3s;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        .header-content h1 {
             font-family: 'Creepster', cursive;
-            font-size: 4rem;
+            font-size: 2.2rem;
             color: var(--color-sangre-brillo);
-            text-shadow: 2px 2px 0px #000, 0 0 15px var(--color-sangre);
-            margin: 0;
+            margin: 5px 0 0;
+            text-shadow: 0 0 10px var(--color-sangre);
             letter-spacing: 2px;
         }
 
-        .slogan {
-            font-size: 1.5rem;
+        .header-content p {
             color: var(--color-totopo);
+            margin: 0;
             font-weight: bold;
-            margin-top: 10px;
             text-transform: uppercase;
+            font-size: 0.8rem;
             letter-spacing: 1px;
         }
 
-        .container {
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 20px;
-            background: rgba(20, 20, 20, 0.8);
+        /* Secciones */
+        section { padding: 60px 20px; max-width: 1200px; margin: 0 auto; }
+
+        .hero-section {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(to bottom, #000, #0f0505);
+            border-bottom: 1px solid #333;
+        }
+
+        /* Logo Grande en Historia */
+        .hero-logo-large {
+            max-width: 250px; /* Tamaño del logo en la portada */
+            width: 100%;
+            margin: 0 auto 20px;
+            display: block;
+            filter: drop-shadow(0 0 15px var(--color-sangre));
+        }
+
+        .hero-title {
+            font-family: 'Creepster', cursive;
+            font-size: 3rem;
+            color: var(--color-sangre-brillo);
+            margin: 10px 0 30px;
+            text-shadow: 0 0 15px var(--color-sangre);
+        }
+
+        .historia-box {
+            background: rgba(20, 20, 20, 0.6);
+            border: 1px solid var(--color-sangre);
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+        }
+
+        .historia-box h2 {
+            color: var(--color-totopo);
+            font-family: 'Creepster', cursive;
+            font-size: 2.2rem;
+            margin-top: 0;
+        }
+
+        .historia-box p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        .highlight { color: var(--color-sangre-brillo); font-weight: bold; }
+
+        /* Productos */
+        .productos-section h2, .checkout-section h2, .tabla-section h2 {
+            text-align: center;
+            font-family: 'Creepster', cursive;
+            font-size: 3rem;
+            color: var(--color-totopo);
+            margin-bottom: 40px;
+        }
+
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .producto-card {
+            background: var(--color-tarjeta);
             border: 1px solid #333;
             border-radius: 10px;
-            box-shadow: 0 0 30px rgba(138, 3, 3, 0.3);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
         }
 
-        h2 {
-            font-family: 'Creepster', cursive;
-            color: var(--color-totopo);
-            border-bottom: 1px dashed var(--color-sangre);
-            padding-bottom: 10px;
+        .producto-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 20px rgba(138, 3, 3, 0.5);
+            border-color: var(--color-sangre-brillo);
         }
 
-        /* Formulario */
-        .form-group {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr auto;
-            gap: 15px;
-            margin-bottom: 30px;
-            align-items: end;
-            background: #111;
+        .img-container {
+            width: 100%;
+            height: 250px;
+            background: #000;
+            overflow: hidden;
+            border-bottom: 2px solid var(--color-sangre);
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .producto-card:hover img { transform: scale(1.1); }
+
+        .info-producto {
             padding: 20px;
-            border-radius: 8px;
-            border: 1px solid #333;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
-        label {
-            display: block;
-            margin-bottom: 5px;
-            color: var(--color-sangre-brillo);
+        .nombre-producto {
+            font-size: 1.6rem;
+            color: var(--color-totopo);
+            font-family: 'Creepster', cursive;
+            margin: 10px 0;
+        }
+
+        .precio {
+            font-size: 2rem;
+            color: white;
             font-weight: bold;
+            margin: 10px 0;
+            text-shadow: 0 0 5px var(--color-sangre);
+        }
+
+        .btn-agregar {
+            background: var(--color-sangre);
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            font-size: 1.1rem;
+            font-family: 'Creepster', cursive;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-agregar:hover {
+            background: var(--color-sangre-brillo);
+            box-shadow: 0 0 15px var(--color-sangre-brillo);
+        }
+
+        /* Checkout */
+        .checkout-section {
+            background: rgba(10, 10, 10, 0.8);
+            border: 2px solid var(--color-sangre);
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 40px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.8);
+        }
+
+        .form-checkout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
         }
 
         input {
-            width: 100%;
-            padding: 10px;
-            background: #222;
-            border: 1px solid var(--color-sangre);
+            padding: 15px;
+            background: #0a0a0a;
+            border: 1px solid #444;
             color: white;
-            border-radius: 4px;
-            font-family: 'Roboto', sans-serif;
+            border-radius: 5px;
+            font-size: 1rem;
         }
 
         input:focus {
             outline: none;
-            box-shadow: 0 0 8px var(--color-sangre);
+            border-color: var(--color-sangre-brillo);
         }
 
-        button {
-            padding: 12px 25px;
-            background-color: var(--color-sangre);
+        .btn-pagar {
+            grid-column: 1 / -1;
+            background: linear-gradient(45deg, var(--color-sangre), #500000);
             color: white;
             border: none;
-            border-radius: 4px;
+            padding: 18px;
+            font-size: 1.6rem;
             font-family: 'Creepster', cursive;
-            font-size: 1.2rem;
             cursor: pointer;
-            transition: all 0.3s ease;
-            height: 45px;
+            border-radius: 5px;
+            margin-top: 20px;
+            transition: 0.3s;
         }
 
-        button:hover {
-            background-color: var(--color-sangre-brillo);
-            box-shadow: 0 0 15px var(--color-sangre-brillo);
-            transform: scale(1.05);
+        .btn-pagar:hover {
+            background: linear-gradient(45deg, var(--color-sangre-brillo), var(--color-sangre));
+            box-shadow: 0 0 25px var(--color-sangre);
         }
 
         /* Tabla */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-            background: #0f0f0f;
-        }
-
-        th, td {
-            padding: 15px;
-            text-align: left;
-            border-bottom: 1px solid #333;
-        }
-
+        .tabla-section { margin-bottom: 60px; }
+        table { width: 100%; border-collapse: collapse; background: #0f0f0f; border: 1px solid #333; }
         th {
-            background-color: var(--color-sangre);
+            background: var(--color-sangre);
             color: white;
             font-family: 'Creepster', cursive;
-            font-size: 1.2rem;
-            letter-spacing: 1px;
+            font-size: 1.4rem;
+            padding: 15px;
+            text-align: left;
         }
+        td { padding: 15px; border-bottom: 1px solid #333; color: #ccc; }
+        tr:hover td { background: #1a0505; color: white; }
 
-        tr:hover {
-            background-color: #1a0505;
-        }
-
-        .empty-msg {
-            text-align: center;
-            color: #555;
-            font-style: italic;
-            padding: 20px;
-        }
-
-        /* Decoración de totopos */
-        .totopo-decoration {
+        .total-display {
+            text-align: right;
+            font-size: 1.8rem;
             color: var(--color-totopo);
-            font-size: 0.8rem;
-            text-align: center;
-            margin-top: 50px;
-            opacity: 0.6;
+            font-weight: bold;
+            margin: 20px 0;
+            font-family: 'Creepster', cursive;
         }
 
-        @media (max-width: 600px) {
-            .form-group {
-                grid-template-columns: 1fr;
-            }
-            h1 { font-size: 2.5rem; }
+        /* Animaciones */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-section.is-visible { opacity: 1; transform: none; }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .form-checkout { grid-template-columns: 1fr; }
+            .header-content h1 { font-size: 1.8rem; }
+            .logo-img { max-height: 60px; }
         }
     </style>
 </head>
 <body>
 
+    <!-- Header con Logo -->
     <header>
-        <h1>SALSA EL TERROR</h1>
-        <div class="slogan">"El miedo es que se acaben"</div>
-        <p style="color: #aaa; margin-top: 10px;">La salsa más picante con los totopos más crujientes.</p>
+        <div class="header-container">
+            <!-- LOGO AQUÍ (Menú Superior) -->
+            <!-- Reemplaza 'SRC_PARA_TU_LOGO_AQUI' con la ruta de tu imagen -->
+            <img src="SRC_PARA_TU_LOGO_AQUI" alt="Logo Salsa El Terror" class="logo-img" onerror="this.style.display='none'">
+            
+            <div class="header-content">
+                <h1>SALSA EL TERROR</h1>
+                <p>"El miedo es que se acaben"</p>
+            </div>
+        </div>
     </header>
 
-    <div class="container">
-        <!-- Sección de Registro -->
-        <section>
-            <h2>👻 Registro de Compras</h2>
-            <p>Registra tu pedido antes de que el miedo te paralice.</p>
-            
-            <form id="compraForm" class="form-group">
-                <div>
-                    <label for="cliente">Nombre del Cliente:</label>
-                    <input type="text" id="cliente" placeholder="Ej. Juan Pérez" required>
-                </div>
-                <div>
-                    <label for="producto">Producto:</label>
-                    <select id="producto" style="width: 100%; padding: 10px; background: #222; color: white; border: 1px solid var(--color-sangre); border-radius: 4px;">
-                        <option value="Salsa El Terror (500ml)">Salsa El Terror (500ml)</option>
-                        <option value="Pack Totopos Crujientes">Pack Totopos Crujientes</option>
-                        <option value="Combo Miedo Total (Salsa + Totopos)">Combo Miedo Total</option>
-                        <option value="Salsa Extra Picante">Salsa Extra Picante</option>
-                    </select>
-                </div>
-                <div>
-                    <label for="cantidad">Cantidad:</label>
-                    <input type="number" id="cantidad" min="1" value="1" required>
-                </div>
-                <button type="submit">Registrar</button>
-            </form>
-        </section>
-
-        <!-- Sección de Tabla -->
-        <section>
-            <h2>📜 Bitácora de Pedidos</h2>
-            <table id="tablaCompras">
-                <thead>
-                    <tr>
-                        <th>Cliente</th>
-                        <th>Producto</th>
-                        <th>Cantidad</th>
-                        <th>Estado</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- Aquí se agregarán las filas dinámicamente -->
-                </tbody>
-            </table>
-            <p id="mensajeVacio" class="empty-msg">Aún no hay compras registradas... ¿tienes miedo?</p>
-        </section>
-
-        <div class="totopo-decoration">
-            🌶️ Hecho con totopos buenos buenos 🌶️
+    <!-- Sección 1: Historia -->
+    <section class="hero-section fade-in-section">
+        <!-- LOGO GRANDE AQUÍ (Portada) -->
+        <!-- Reemplaza 'SRC_PARA_TU_LOGO_AQUI' con la ruta de tu imagen -->
+        <img src="logo terror.jpeg" alt="Logo Salsa El Terror" class="hero-logo-large" onerror="this.style.display='none'">
+        
+        <h2 class="hero-title">Nuestra Leyenda</h2>
+        <div class="historia-box">
+            <p>
+                Bienvenido a <strong>Salsa El Terror</strong>. Lo que comenzó como un experimento secreto, 
+                se ha convertido en la obsesión de quienes buscan el sabor definitivo.
+                <br><br>
+                Durante años, hemos estado <span class="highlight">perfeccionando nuestra receta</span>, 
+                buscando el equilibrio exacto para acompañar nuestros <strong>totopos buenos buenos</strong>.
+                <br><br>
+                <span class="highlight">El miedo es que se acaben</span>, porque una vez que pruebas la perfección, 
+                nada más sabe igual.
+            </p>
         </div>
-    </div>
+    </section>
+
+    <!-- Sección 2: Productos -->
+    <section class="productos-section fade-in-section">
+        <h2>🛒 Elige tu Arma</h2>
+        <div class="productos-grid">
+            <!-- Producto 1 -->
+            <div class="producto-card">
+                <div class="img-container">
+                    <img src="salsa el terrror .jpeg" alt="Salsa" onerror="this.src='https://via.placeholder.com/300x250/8a0303/ffffff?text=Salsa+El+Terror'">
+                </div>
+                <div class="info-producto">
+                    <div class="nombre-producto">Salsa El Terror</div>
+                    <p>La receta perfeccionada.</p>
+                    <div class="precio">$20.00 MXN</div>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Salsa El Terror', 20)">Agregar</button>
+                </div>
+            </div>
+
+            <!-- Producto 2 -->
+            <div class="producto-card">
+                <div class="img-container">
+                    <img src="totopos solso.jpeg" alt="Totopos" onerror="this.src='https://via.placeholder.com/300x250/f4d03f/000000?text=Totopos'">
+                </div>
+                <div class="info-producto">
+                    <div class="nombre-producto">Totopos Separados</div>
+                    <p>Crujientes y dorados.</p>
+                    <div class="precio">$20.00 MXN</div>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Totopos Separados', 20)">Agregar</button>
+                </div>
+            </div>
+
+            <!-- Producto 3 -->
+            <div class="producto-card">
+                <div class="img-container">
+                    <img src="combo salsa + totopos .jpeg" alt="Combo" onerror="this.src='https://via.placeholder.com/300x250/ff0000/ffffff?text=Combo'">
+                </div>
+                <div class="info-producto">
+                    <div class="nombre-producto">Combo Salsa + Totopos</div>
+                    <p>La experiencia completa.</p>
+                    <div class="precio">$20.00 MXN</div>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Combo Salsa + Totopos', 20)">Agregar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 3: Checkout -->
+    <section class="checkout-section fade-in-section">
+        <h2>💀 Finalizar Compra</h2>
+        <div id="carrito-info" style="text-align: center; color: #aaa; margin-bottom: 10px;">Tu carrito está vacío...</div>
+        <div class="total-display">Total: $<span id="total-precio">0</span> MXN</div>
+
+        <form id="formCompra" class="form-checkout" onsubmit="registrarCompra(event)">
+            <div>
+                <label style="color: var(--color-totopo); display:block; margin-bottom:5px;">Nombre:</label>
+                <input type="text" id="nombreCliente" placeholder="Tu nombre" required>
+            </div>
+            <div>
+                <label style="color: var(--color-totopo); display:block; margin-bottom:5px;">Dirección:</label>
+                <input type="text" id="direccion" placeholder="Calle y número" required>
+            </div>
+            <button type="submit" class="btn-pagar">👻 PAGAR Y REGISTRAR</button>
+        </form>
+    </section>
+
+    <!-- Sección 4: Tabla -->
+    <section class="tabla-section fade-in-section">
+        <h2>📜 Registro de Compras</h2>
+        <table id="tablaCompras">
+            <thead>
+                <tr>
+                    <th>Cliente</th>
+                    <th>Productos</th>
+                    <th>Total</th>
+                    <th>Fecha</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <p id="msgVacio" style="text-align: center; color: #555; margin-top: 20px;">Aún no hay registros.</p>
+    </section>
+
+    <footer style="text-align: center; padding: 20px; color: #444; border-top: 1px solid #222;">
+        &copy; 2026 Salsa El Terror.
+    </footer>
 
     <script>
-        /* --- LÓGICA (JavaScript) --- */
-        const form = document.getElementById('compraForm');
-        const tablaBody = document.querySelector('#tablaCompras tbody');
-        const mensajeVacio = document.getElementById('mensajeVacio');
+        // Animación Scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in-section').forEach(s => observer.observe(s));
 
-        form.addEventListener('submit', function(e) {
-            e.preventDefault(); // Evita que la página se recargue
+        // Lógica Tienda
+        let carrito = [];
+        let total = 0;
 
-            // Obtener valores
-            const cliente = document.getElementById('cliente').value;
-            const producto = document.getElementById('producto').value;
-            const cantidad = document.getElementById('cantidad').value;
-            const fecha = new Date().toLocaleTimeString();
+        function agregarAlCarrito(nombre, precio) {
+            carrito.push({ nombre, precio });
+            total += precio;
+            actualizarInterfaz();
+            const btn = event.target;
+            const txt = btn.innerText;
+            btn.innerText = "¡Listo!";
+            btn.style.background = "#00ff00";
+            btn.style.color = "#000";
+            setTimeout(() => { btn.innerText = txt; btn.style.background = ""; btn.style.color = ""; }, 800);
+        }
 
-            // Crear nueva fila
-            const nuevaFila = document.createElement('tr');
-            
-            nuevaFila.innerHTML = `
-                <td style="color: var(--color-totopo); font-weight:bold;">${cliente}</td>
-                <td>${producto}</td>
-                <td style="text-align: center;">${cantidad}</td>
-                <td style="color: #00ff00; font-size: 0.9em;">✅ Registrado ${fecha}</td>
-            `;
-
-            // Agregar a la tabla
-            tablaBody.appendChild(nuevaFila);
-
-            // Ocultar mensaje de vacío si existe
-            if (mensajeVacio) {
-                mensajeVacio.style.display = 'none';
+        function actualizarInterfaz() {
+            const info = document.getElementById('carrito-info');
+            document.getElementById('total-precio').innerText = total;
+            if (carrito.length === 0) {
+                info.innerText = "Tu carrito está vacío...";
+                info.style.color = "#aaa";
+            } else {
+                info.innerHTML = `<span style="color:white">🛒</span> ${carrito.map(p => p.nombre).join(', ')}`;
+                info.style.color = "#fff";
             }
+        }
 
-            // Limpiar formulario
-            form.reset();
-            document.getElementById('cliente').focus();
-        });
+        function registrarCompra(e) {
+            e.preventDefault();
+            if (carrito.length === 0) { alert("⚠️ Agrega productos primero."); return; }
+            
+            const nombre = document.getElementById('nombreCliente').value;
+            const direccion = document.getElementById('direccion').value;
+            const fecha = new Date().toLocaleString();
+            const productos = carrito.map(p => p.nombre).join(' + ');
+
+            const tbody = document.querySelector('#tablaCompras tbody');
+            const fila = document.createElement('tr');
+            fila.innerHTML = `
+                <td style="color:var(--color-totopo); font-weight:bold;">${nombre}<br><small style="color:#666">${direccion}</small></td>
+                <td>${productos}</td>
+                <td style="color:var(--color-sangre-brillo); font-weight:bold;">$${total}</td>
+                <td style="color:#888">${fecha}</td>
+            `;
+            tbody.appendChild(fila);
+            document.getElementById('msgVacio').style.display = 'none';
+
+            carrito = []; total = 0;
+            actualizarInterfaz();
+            document.getElementById('formCompra').reset();
+            alert("✅ ¡Compra registrada!");
+        }
     </script>
-
 </body>
 </html>   
