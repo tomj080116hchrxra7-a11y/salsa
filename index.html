@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salsa El Terror - El Miedo es que se acaben</title>
+    <style>
+        /* --- ESTILOS DE DISEÑO (CSS) --- */
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Roboto:wght@400;700&display=swap');
+
+        :root {
+            --color-sangre: #8a0303;
+            --color-sangre-brillo: #ff0000;
+            --color-oscuro: #0a0a0a;
+            --color-totopo: #f4d03f;
+            --color-texto: #e0e0e0;
+        }
+
+        body {
+            background-color: var(--color-oscuro);
+            color: var(--color-texto);
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: radial-gradient(circle at center, #1a0505 0%, #000000 100%);
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 3px solid var(--color-sangre);
+            box-shadow: 0 0 20px var(--color-sangre);
+        }
+
+        h1 {
+            font-family: 'Creepster', cursive;
+            font-size: 4rem;
+            color: var(--color-sangre-brillo);
+            text-shadow: 2px 2px 0px #000, 0 0 15px var(--color-sangre);
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        .slogan {
+            font-size: 1.5rem;
+            color: var(--color-totopo);
+            font-weight: bold;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid #333;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(138, 3, 3, 0.3);
+        }
+
+        h2 {
+            font-family: 'Creepster', cursive;
+            color: var(--color-totopo);
+            border-bottom: 1px dashed var(--color-sangre);
+            padding-bottom: 10px;
+        }
+
+        /* Formulario */
+        .form-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 15px;
+            margin-bottom: 30px;
+            align-items: end;
+            background: #111;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--color-sangre-brillo);
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            background: #222;
+            border: 1px solid var(--color-sangre);
+            color: white;
+            border-radius: 4px;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 8px var(--color-sangre);
+        }
+
+        button {
+            padding: 12px 25px;
+            background-color: var(--color-sangre);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-family: 'Creepster', cursive;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            height: 45px;
+        }
+
+        button:hover {
+            background-color: var(--color-sangre-brillo);
+            box-shadow: 0 0 15px var(--color-sangre-brillo);
+            transform: scale(1.05);
+        }
+
+        /* Tabla */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: #0f0f0f;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+
+        th {
+            background-color: var(--color-sangre);
+            color: white;
+            font-family: 'Creepster', cursive;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        tr:hover {
+            background-color: #1a0505;
+        }
+
+        .empty-msg {
+            text-align: center;
+            color: #555;
+            font-style: italic;
+            padding: 20px;
+        }
+
+        /* Decoración de totopos */
+        .totopo-decoration {
+            color: var(--color-totopo);
+            font-size: 0.8rem;
+            text-align: center;
+            margin-top: 50px;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 600px) {
+            .form-group {
+                grid-template-columns: 1fr;
+            }
+            h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>SALSA EL TERROR</h1>
+        <div class="slogan">"El miedo es que se acaben"</div>
+        <p style="color: #aaa; margin-top: 10px;">La salsa más picante con los totopos más crujientes.</p>
+    </header>
+
+    <div class="container">
+        <!-- Sección de Registro -->
+        <section>
+            <h2>👻 Registro de Compras</h2>
+            <p>Registra tu pedido antes de que el miedo te paralice.</p>
+            
+            <form id="compraForm" class="form-group">
+                <div>
+                    <label for="cliente">Nombre del Cliente:</label>
+                    <input type="text" id="cliente" placeholder="Ej. Juan Pérez" required>
+                </div>
+                <div>
+                    <label for="producto">Producto:</label>
+                    <select id="producto" style="width: 100%; padding: 10px; background: #222; color: white; border: 1px solid var(--color-sangre); border-radius: 4px;">
+                        <option value="Salsa El Terror (500ml)">Salsa El Terror (500ml)</option>
+                        <option value="Pack Totopos Crujientes">Pack Totopos Crujientes</option>
+                        <option value="Combo Miedo Total (Salsa + Totopos)">Combo Miedo Total</option>
+                        <option value="Salsa Extra Picante">Salsa Extra Picante</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="cantidad">Cantidad:</label>
+                    <input type="number" id="cantidad" min="1" value="1" required>
+                </div>
+                <button type="submit">Registrar</button>
+            </form>
+        </section>
+
+        <!-- Sección de Tabla -->
+        <section>
+            <h2>📜 Bitácora de Pedidos</h2>
+            <table id="tablaCompras">
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Aquí se agregarán las filas dinámicamente -->
+                </tbody>
+            </table>
+            <p id="mensajeVacio" class="empty-msg">Aún no hay compras registradas... ¿tienes miedo?</p>
+        </section>
+
+        <div class="totopo-decoration">
+            🌶️ Hecho con totopos buenos buenos 🌶️
+        </div>
+    </div>
+
+    <script>
+        /* --- LÓGICA (JavaScript) --- */
+        const form = document.getElementById('compraForm');
+        const tablaBody = document.querySelector('#tablaCompras tbody');
+        const mensajeVacio = document.getElementById('mensajeVacio');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // Evita que la página se recargue
+
+            // Obtener valores
+            const cliente = document.getElementById('cliente').value;
+            const producto = document.getElementById('producto').value;
+            const cantidad = document.getElementById('cantidad').value;
+            const fecha = new Date().toLocaleTimeString();
+
+            // Crear nueva fila
+            const nuevaFila = document.createElement('tr');
+            
+            nuevaFila.innerHTML = `
+                <td style="color: var(--color-totopo); font-weight:bold;">${cliente}</td>
+                <td>${producto}</td>
+                <td style="text-align: center;">${cantidad}</td>
+                <td style="color: #00ff00; font-size: 0.9em;">✅ Registrado ${fecha}</td>
+            `;
+
+            // Agregar a la tabla
+            tablaBody.appendChild(nuevaFila);
+
+            // Ocultar mensaje de vacío si existe
+            if (mensajeVacio) {
+                mensajeVacio.style.display = 'none';
+            }
+
+            // Limpiar formulario
+            form.reset();
+            document.getElementById('cliente').focus();
+        });
+    </script>
+
+</body>
+</html>   
